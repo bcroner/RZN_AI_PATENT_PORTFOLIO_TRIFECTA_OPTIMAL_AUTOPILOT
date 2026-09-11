@@ -1,0 +1,2 @@
+# RZN_AI_PATENT_PORTFOLIO_TRIFECTA_OPTIMAL_AUTOPILOT
+I wish to make it easier for my children out there to find the means to provide for society in and among there chosen sense(s) of purpose. The next 10x engineer dream is an engineer who has the AGIs on autopilot. So I'm going to find the right blueprint for my children to experience being 10x engineers as they choose to provide for society for their own selves, family, and legacy, and to achieve the meaning and purpose in life that I have stumbled upon.
