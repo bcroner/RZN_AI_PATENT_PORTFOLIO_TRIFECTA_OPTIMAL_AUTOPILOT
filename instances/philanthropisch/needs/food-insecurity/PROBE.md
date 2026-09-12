@@ -35,7 +35,7 @@ delegated to a machine.
 | What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
 | Where they encounter it | At provider sites or a neutral community space participants choose |
 | Cost ceiling | [FILL — proposal to decide: participant compensation, space, food, interpretation if needed, and operator hours] |
-| Duration | [FILL — proposal: a fixed four to six weeks from launch] |
+| Duration | **6 weeks** from launch, fixed. The end date is set on the launch gate (§6); the one permitted extension (§5) adds at most 3 weeks |
 
 **Why listening first:** this is the cheapest probe that builds nothing, and the
 only one Principle 12 allows before an offer exists.
@@ -137,7 +137,7 @@ direction, not a dead end.
 **Locked at commit:** NOT LOCKED · **on:** —
 
 Thresholds are adopted, but the probe cannot lock until the rest of §1–5 is
-final: §2 still needs the pilot communities, the cost ceiling, and the duration.
+final: §2 still needs the pilot communities and the cost ceiling.
 Once those are set, lock §1–5 together and record the commit hash here.
 
 ---
@@ -179,3 +179,4 @@ Once those are set, lock §1–5 together and record the commit hash here.
 | 2026-09-12 | Probe drafted, thresholds proposed, not locked | First listening probe for `philanthropisch` |
 | 2026-09-12 | Recast as one playbook run in several pilot communities, with a cross-community comparison | Operator: the work is not bound to a single location. Still unlocked, so this change is allowed |
 | 2026-09-12 | Thresholds adopted as proposed; added the 2-session rule for the 40% bar | Operator adopted the proposals before any data. The session rule stops one group's agreement from carrying a result |
+| 2026-09-12 | Duration set to 6 weeks | Operator decision |
