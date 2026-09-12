@@ -1,10 +1,10 @@
 # Probe — Will they pay?
 
-> **Status: DRAFT. NOT LOCKED. NOT LAUNCHED.**
+> **Status: LOCKED. NOT LAUNCHED.**
 > Tests the riskiest assumption of [NEED.md](NEED.md).
 > Template: [PROBE](../../../../templates/PROBE.template.md).
-> Every number in §2 and §5 is a **proposal** for the operator to adopt or change
-> before the first conversation.
+> Every number in §2 and §5 was **adopted by the operator on 2026-09-12**, before
+> any conversation. Changing §1–5 now voids this probe.
 
 ---
 
@@ -27,8 +27,8 @@
 | Type | Conversations with businesses the operator knows, then a paid pilot offer to those with a fitting problem |
 | What a person experiences | A 30-minute conversation about their business and what wastes their time. If a clear, scopeable problem emerges, a **separate follow-up** with a written scope and price |
 | Where | In person, phone, or video: however the operator normally talks to them |
-| Cost ceiling | **Proposal:** operator time only, ~15 hours across the probe; no spend on ads or tools |
-| Duration | **Proposal:** 4 weeks, fixed |
+| Cost ceiling | Operator time only, **15 hours** across the probe; no spend on ads or tools |
+| Duration | **4 weeks**, fixed from launch |
 
 **Choosing pilot projects.** Prefer problems whose "done" a machine can check: a
 report that must match known numbers, an import that must load a sample file, a
@@ -71,7 +71,7 @@ nothing.
 
 ## 5. Thresholds
 
-**Proposals — not adopted, not locked.**
+**Adopted by the operator on 2026-09-12, before any conversation.**
 
 | Outcome | Rule |
 |---|---|
@@ -80,11 +80,11 @@ nothing.
 | **KILL** | **0** paid commitments |
 | **EXTEND** | exactly **1** paid commitment: once, **2** more weeks, same bar |
 
-**Price floor: proposal $1,000 per pilot.** Assumption: a small pilot takes about
-10 operator hours of scoping, review, and client contact, and the work should pay
+**Price floor: $1,000 per pilot.** Assumption: a small pilot takes about 10
+operator hours of scoping, review, and client contact, and the work should pay
 at least about $100 an hour for those hours. Fleet compute costs come out of the
-margin. This is an assumption, not market research; adjust it to what feels
-honest for your market before adopting.
+margin. This is an assumption, not market research. A pilot priced below it
+does not count toward PROMOTE, though the operator is free to take it anyway.
 
 **Also recorded, not a pass/fail rule:** whether each pilot's acceptance criteria
 could be machine-checked. If both pilots pass the money test but neither fits the
@@ -97,7 +97,7 @@ business rather than the autopilot venture.
 
 ## 6. Launch gate
 
-- [ ] Thresholds and price floor adopted by the operator; §1–5 committed; hash above
+- [x] Thresholds and price floor adopted by the operator; §1–5 committed; hash above
 - [ ] All §3 honesty boxes ticked
 - [ ] Pilot agreement template ready
 
@@ -116,3 +116,4 @@ business rather than the autopilot venture.
 | Date | Change | Why |
 |---|---|---|
 | 2026-09-12 | Probe drafted; thresholds and price floor proposed, not adopted | First income venture probe |
+| 2026-09-12 | All proposals adopted; §1–5 locked | Operator adopted the proposed numbers before any conversation |
