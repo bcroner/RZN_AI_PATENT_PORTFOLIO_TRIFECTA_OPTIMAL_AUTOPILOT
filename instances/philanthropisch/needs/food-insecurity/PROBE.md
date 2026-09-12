@@ -29,13 +29,48 @@ delegated to a machine.
 
 | | |
 |---|---|
-| Pilot communities | [FILL: 2–3 communities chosen to *differ* — e.g. one urban, one rural, one suburban or small-town — each with a local host organization and someone on the ground to listen] |
+| Pilot communities | **Profile adopted; specific places and hosts not yet named.** See *Choosing the pilots* below. P1: [FILL] · P2: [FILL] · P3: [FILL] |
 | Type | The same listening playbook run in every pilot community: sessions with community members, and structured conversations with providers |
 | What a provider experiences | A ~45-minute conversation: what they cannot meet, who they turn away and why, what their own data shows, and what would help them most |
 | What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
 | Where they encounter it | At provider sites or a neutral community space participants choose |
 | Cost ceiling | **$12,500 cash** across up to 3 communities (about $4,200 each; $8,400 if only 2), **including** any extension; and **40 person-hours** per community. Reaching either ceiling halts the probe; it is never overrun. Estimate and assumptions below |
 | Duration | **6 weeks** from launch, fixed. The end date is set on the launch gate (§6); the one permitted extension (§5) adds at most 3 weeks |
+
+### Choosing the pilots
+
+**Profile.** Three communities that differ in the ways most likely to change what
+the gap is. Rates are national 2024 figures from [DATA-national](DATA-national.md).
+
+| Pilot | Setting | Why this one | Gaps to stay alert to (never to suggest) |
+|---|---|---|---|
+| **P1** | Urban neighborhood | Urban households are food insecure at 16.0% | Help's opening hours versus shift work; cost of living |
+| **P2** | Rural, preferably in the South | Rural rate 15.9%; more than 8 in 10 of the highest-rate counties are rural or in the South (modelled) | Distance, transport, access to a grocery store |
+| **P3** | Suburban or small town | Lower average rate (11.9%), but often fewer services and less visible need | Whether a gap exists even where need is less visible |
+
+A gap that shows up in settings this different is strong evidence of a shared
+gap. One that shows up in only one points to backing that community's providers.
+
+**Every pilot must meet all of these:**
+
+1. **A host organization that has agreed**, such as a pantry, the regional food
+   bank, a school, a faith group, or a mutual-aid group. Not one that merely
+   exists.
+2. **A listener that people there already trust**: ideally someone local, or
+   someone the host vouches for.
+3. **A food bank or pantry that serves the area** and will share aggregate
+   records, since without provider data nothing can PROMOTE (§5).
+4. **Reachable within the budget**, including the $300 travel line.
+5. **Known language needs**, so interpretation can be booked.
+6. **No recent similar listening effort there**, per the host. Asking people the
+   same questions again without anything changing is its own harm.
+
+**Relationships outrank statistics.** A place where the operator or someone
+trusted already has ties beats a statistically ideal place where nobody knows
+anyone. The profile is a preference; the six criteria are requirements.
+
+**The probe runs with two pilots if only two qualify.** It does not add a pilot
+that fails a criterion just to reach three.
 
 ### Cost estimate, per community
 
@@ -170,7 +205,8 @@ direction, not a dead end.
 **Locked at commit:** NOT LOCKED · **on:** —
 
 Thresholds are adopted, but the probe cannot lock until the rest of §1–5 is
-final: §2 still needs the pilot communities.
+final: §2 still needs the specific pilot communities and their host
+organizations, each meeting the six criteria in *Choosing the pilots*.
 Once those are set, lock §1–5 together and record the commit hash here.
 
 ---
@@ -214,3 +250,4 @@ Once those are set, lock §1–5 together and record the commit hash here.
 | 2026-09-12 | Thresholds adopted as proposed; added the 2-session rule for the 40% bar | Operator adopted the proposals before any data. The session rule stops one group's agreement from carrying a result |
 | 2026-09-12 | Duration set to 6 weeks | Operator decision |
 | 2026-09-12 | Cost ceiling set: $12,500 cash for up to 3 communities, 40 person-hours each | Operator adopted the proposed estimate; assumptions recorded in §2 |
+| 2026-09-12 | Pilot profile (urban, rural South, suburban or small town) and six selection criteria adopted; specific places left to the operator | Pilots require an agreed host and a trusted local listener, which cannot be chosen from data |
