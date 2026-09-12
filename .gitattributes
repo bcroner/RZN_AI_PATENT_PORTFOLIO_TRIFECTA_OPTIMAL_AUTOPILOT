@@ -6,3 +6,4 @@
 *.sh   text eol=lf
 *.awk  text eol=lf
 *.template text eol=lf
+scripts/lib/*.txt text eol=lf
