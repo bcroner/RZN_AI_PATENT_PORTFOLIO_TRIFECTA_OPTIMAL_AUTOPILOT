@@ -1,0 +1,141 @@
+# Probe — Listen before building
+
+> **Status: DRAFT. NOT LOCKED. NOT LAUNCHED.**
+> Sensing, stages 4–5. Tests the riskiest assumption of [NEED.md](NEED.md).
+> Template: [PROBE](../../../../templates/PROBE.template.md).
+
+The thresholds in §5 are **proposals**. The operator sets the final numbers and
+commits them *before any conversation happens*. Only then is the probe locked.
+
+This probe is human work. The fleet can prepare for it: pull public data, draft
+invitations, the discussion guide, and the referral sheet, and tally
+de-identified notes. **The listening itself is done by people**, and cannot be
+delegated to a machine.
+
+---
+
+## 1. What is being tested
+
+| | |
+|---|---|
+| Need Brief | [NEED.md](NEED.md) |
+| Riskiest assumption (Brief §10) | A specific local gap exists that providers are not closing, and acting directly beats supporting them |
+| If the assumption is false, we expect to see | Providers report they can meet demand, or name gaps they could close with more resources; participants name scattered, non-converging problems; provider data shows no unmet demand |
+| If it is true, we expect to see | The same specific gap named *unprompted* by several providers and by people living it, and corroborated by provider operational data (turn-aways, waitlists, unmet referrals) |
+
+---
+
+## 2. The probe
+
+| | |
+|---|---|
+| Type | Listening sessions with community members, and structured conversations with providers |
+| What a provider experiences | A ~45-minute conversation: what they cannot meet, who they turn away and why, what their own data shows, and what would help them most |
+| What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
+| Where they encounter it | At provider sites or a neutral community space participants choose |
+| Cost ceiling | [FILL — proposal to decide: participant compensation, space, food, interpretation if needed, and operator hours] |
+| Duration | [FILL — proposal: a fixed four to six weeks from launch] |
+
+**Why listening first:** this is the cheapest probe that builds nothing, and the
+only one Principle 12 allows before an offer exists.
+
+---
+
+## 3. Honesty rules
+
+For the operator to tick before launch. The last six are specific to this probe.
+
+- [ ] Everyone is told what this is: listening, with no service being offered yet.
+- [ ] No fake scarcity, fake deadlines, or fake social proof.
+- [ ] Declining to take part is as easy as accepting, and costs nothing.
+- [ ] Only de-identified notes are kept; no recording without explicit consent;
+      notes deleted on [FILL: date] unless participants opt in to more.
+- [ ] Participants are told what happens next, including if we decide not to
+      build anything.
+- [ ] No money is taken from participants.
+- [ ] The community is asked, not merely measured (Principle 12). How:
+      recruitment through trusted providers, not cold outreach.
+- [ ] **No promises.** Nobody is told a service is coming.
+- [ ] **A referral sheet at every session**: 211 and local pantries with hours and
+      addresses, so no one leaves a conversation about hunger without a way to
+      get food today.
+- [ ] **Compensation does not depend on what anyone says.**
+- [ ] **Providers agree before their clients are approached**, and are not asked
+      to hand over anything that identifies a client.
+- [ ] **Language access**: sessions offered in the languages the community speaks.
+- [ ] **Findings are reported back** to participants and providers, in plain
+      language, whatever they turn out to be.
+
+---
+
+## 4. The metric
+
+A listening probe produces mostly *stated* evidence. What makes it trustworthy
+is requiring that what people say is corroborated by what providers' records
+show, which is *revealed* evidence.
+
+| Metric | Exact definition | How it is counted | Why it reveals demand |
+|---|---|---|---|
+| **Primary: convergent gap** | One *specific* gap — who is not getting what, and when — named *unprompted* by independent sources, and corroborated by provider data | Tally of de-identified notes. A "source" is one provider organization or one community participant | Independent convergence plus records is far harder to produce by accident, or by our own leading questions, than any single account |
+| Secondary: provider commitment | A provider agrees to share operational data or to co-host sessions | Count | Costly behavior: it spends their time and trust |
+
+**Specific** means describable as "working parents cannot reach pantry hours",
+not "people need more food". **Unprompted** means named before any list of
+possible gaps is shown.
+
+---
+
+## 5. Pre-registered thresholds
+
+**All numbers below are proposals for the operator to accept or change.**
+
+| Outcome | Rule |
+|---|---|
+| **Too little data** | fewer than **[proposal: 3]** providers or **[proposal: 12]** community participants reached → the probe failed to run; not a verdict on the need |
+| **PROMOTE** (to an *offer* probe, not to a Charter) | one gap named unprompted by ≥ **[proposal: 2]** providers **and** ≥ **[proposal: 40%]** of participants, **and** corroborated by provider data |
+| **KILL** (this hypothesis, not the cause) | no gap reaches those bars |
+| **EXTEND** | a gap reaches one bar but not the other: permitted once, **[proposal: 3]** more weeks, same thresholds |
+
+**An important kind of KILL:** if the converging gaps are ones providers say they
+could close with more resources, the finding is *support existing providers*.
+That is recorded as the result in §8, and becomes its own Need Brief. It is a
+direction, not a dead end.
+
+**Locked at commit:** NOT LOCKED · **on:** —
+
+---
+
+## 6. Launch gate
+
+- [ ] §1–5 final numbers set by the operator, committed, hash recorded in §5
+- [ ] All §3 honesty boxes ticked
+- [ ] Cost ceiling acceptable
+- [ ] Referral sheet and discussion guide prepared and reviewed
+
+**Approved by:** — · **Date:** — · **Goes live:** — · **Ends:** —
+
+---
+
+## 7. Results
+
+*Not started.*
+
+---
+
+## 8. Decision
+
+*Not started.*
+
+---
+
+## 9. What we learned
+
+*Not started.*
+
+---
+
+## 10. Revision log
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-09-12 | Probe drafted, thresholds proposed, not locked | First listening probe for `philanthropisch` |
