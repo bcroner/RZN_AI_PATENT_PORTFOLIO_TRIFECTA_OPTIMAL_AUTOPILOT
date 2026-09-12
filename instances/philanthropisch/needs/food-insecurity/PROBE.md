@@ -4,8 +4,8 @@
 > Sensing, stages 4–5. Tests the riskiest assumption of [NEED.md](NEED.md).
 > Template: [PROBE](../../../../templates/PROBE.template.md).
 
-The thresholds in §5 are **proposals**. The operator sets the final numbers and
-commits them *before any conversation happens*. Only then is the probe locked.
+The thresholds in §5 were **adopted by the operator on 2026-09-12**, before any
+conversation happened. The probe is locked once §2 is also final.
 
 This probe is human work. The fleet can prepare for it: pull public data, draft
 invitations, the discussion guide, and the referral sheet, and tally
@@ -88,21 +88,40 @@ possible gaps is shown.
 
 ## 5. Pre-registered thresholds
 
-**All numbers below are proposals for the operator to accept or change.**
+**Adopted by the operator on 2026-09-12, before any data was collected.**
 
 | Outcome | Rule |
 |---|---|
-| **Too little data** | fewer than **[proposal: 3]** providers or **[proposal: 12]** community participants reached → the probe failed to run; not a verdict on the need |
-| **PROMOTE** (to an *offer* probe, not to a Charter) | one gap named unprompted by ≥ **[proposal: 2]** providers **and** ≥ **[proposal: 40%]** of participants, **and** corroborated by provider data |
+| **Too little data** | fewer than **3** providers, or fewer than **12** community participants across at least **2** separate sessions, reached in a community → the probe failed to run there; not a verdict on the need |
+| **PROMOTE** (to an *offer* probe, not to a Charter) | one gap named unprompted by ≥ **2** providers **and** by ≥ **40%** of that community's participants, **and** corroborated by provider data |
 | **KILL** (this hypothesis, not the cause) | no gap reaches those bars |
-| **EXTEND** | a gap reaches one bar but not the other: permitted once, **[proposal: 3]** more weeks, same thresholds |
+| **EXTEND** | a gap reaches one bar but not the other: permitted once, **3** more weeks, same thresholds |
+
+**Group sessions and the 40% bar.** In a group, once one person names a gap
+others often agree. Agreement still counts, since it is unprompted by the
+facilitator, but it is not fully independent. So the 40% must be reached
+**across at least 2 separate sessions**: a gap raised in only one session cannot
+PROMOTE, however many people in that room agreed.
+
+**Why these numbers.**
+- **3 providers, 12 participants:** the smallest reach at which convergence means
+  something. Below it, two people agreeing could be chance.
+- **2 providers:** one provider's view can reflect that one organization;
+  two independent organizations naming the same gap is a pattern.
+- **40% of participants:** high enough that a gap must be broadly felt rather than
+  one group's concern, low enough that a real but not universal gap can still
+  clear it, given that people are never shown a list before naming gaps.
+- **Provider-data corroboration:** the only part of the rule that is revealed
+  rather than stated evidence. Without it, nothing PROMOTEs.
+- **One 3-week extension:** enough for a few more sessions; allowed only once, so
+  a probe cannot be extended until it happens to pass.
 
 The rules above are applied **in each pilot community separately**. The results
 are then compared:
 
 | Across communities | Finding |
 |---|---|
-| The same gap PROMOTEs in ≥ **[proposal: 2]** communities | **Shared gap.** Candidate for an offer designed to work in many places |
+| The same gap PROMOTEs in ≥ **2** communities | **Shared gap.** Candidate for an offer designed to work in many places |
 | A gap PROMOTEs in one community only | **Local gap.** Candidate for backing that community's providers, not for a scalable offer |
 | Different gaps PROMOTE in different communities | Record each as local; no shared offer yet |
 | Nothing PROMOTEs anywhere | KILL, as below |
@@ -116,6 +135,10 @@ That is recorded as the result in §8, and becomes its own Need Brief. It is a
 direction, not a dead end.
 
 **Locked at commit:** NOT LOCKED · **on:** —
+
+Thresholds are adopted, but the probe cannot lock until the rest of §1–5 is
+final: §2 still needs the pilot communities, the cost ceiling, and the duration.
+Once those are set, lock §1–5 together and record the commit hash here.
 
 ---
 
@@ -155,3 +178,4 @@ direction, not a dead end.
 |---|---|---|
 | 2026-09-12 | Probe drafted, thresholds proposed, not locked | First listening probe for `philanthropisch` |
 | 2026-09-12 | Recast as one playbook run in several pilot communities, with a cross-community comparison | Operator: the work is not bound to a single location. Still unlocked, so this change is allowed |
+| 2026-09-12 | Thresholds adopted as proposed; added the 2-session rule for the 40% bar | Operator adopted the proposals before any data. The session rule stops one group's agreement from carrying a result |
