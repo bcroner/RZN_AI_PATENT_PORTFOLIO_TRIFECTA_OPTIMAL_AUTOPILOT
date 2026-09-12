@@ -99,7 +99,7 @@ business rather than the autopilot venture.
 
 - [x] Thresholds and price floor adopted by the operator; §1–5 committed; hash above
 - [ ] All §3 honesty boxes ticked
-- [ ] Pilot agreement template ready
+- [ ] Pilot agreement template ready: [drafted](../../PILOT_AGREEMENT.template.md); **not ready until a lawyer has reviewed it**
 
 **Approved by:** — · **Goes live:** — · **Ends:** —
 
