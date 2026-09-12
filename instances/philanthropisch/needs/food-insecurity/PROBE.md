@@ -34,8 +34,41 @@ delegated to a machine.
 | What a provider experiences | A ~45-minute conversation: what they cannot meet, who they turn away and why, what their own data shows, and what would help them most |
 | What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
 | Where they encounter it | At provider sites or a neutral community space participants choose |
-| Cost ceiling | [FILL — proposal to decide: participant compensation, space, food, interpretation if needed, and operator hours] |
+| Cost ceiling | **$12,500 cash** across up to 3 communities (about $4,200 each; $8,400 if only 2), **including** any extension; and **40 person-hours** per community. Reaching either ceiling halts the probe; it is never overrun. Estimate and assumptions below |
 | Duration | **6 weeks** from launch, fixed. The end date is set on the launch gate (§6); the one permitted extension (§5) adds at most 3 weeks |
+
+### Cost estimate, per community
+
+Planned for **4 sessions and 24 participants**, double the 12-person floor in §5,
+because some people who say yes will not come.
+
+| Item | Assumption | Cost |
+|---|---|---|
+| Participant compensation | 24 people × $50 for a ~60-minute session, handed over at the start | $1,200 |
+| Food | 4 sessions × 8 people (6 participants, 2 staff) × $15 | $480 |
+| Space | 4 sessions × $100, if the host cannot provide it free | $400 |
+| Interpretation | 2 of 4 sessions × $300 | $600 |
+| Host organization stipend | For staff time spent recruiting and hosting | $500 |
+| Referral sheets and supplies | Printing, translation of the sheet, notebooks | $100 |
+| Listener travel | Varies widely by distance | $300 |
+| **Subtotal** | | **$3,580** |
+| Contingency | 15% | $540 |
+| **Per community** | | **≈ $4,120** |
+
+**Hours, per community:** 4 sessions × 2 hours (setup plus session) × 2 people
+= 16; 3 provider conversations × 1.5 hours = 4.5; notes, tally, and the
+second-person regrouping check ≈ 10; recruitment coordination ≈ 6. About **37
+person-hours**, capped at 40.
+
+**These are assumptions, not researched rates.** Compensation, interpretation,
+and space costs vary a lot by region; the host organization in each community
+should sanity-check them. Changing an assumption before launch is fine. After
+launch, the ceiling is fixed.
+
+**Note on the operator's time:** 40 hours per community does not fit inside the
+two cockpit hours. This is exactly the kind of human work the principles keep
+out of the autopilot. Either it is budgeted as real time, or someone on the
+ground does the listening.
 
 **Why listening first:** this is the cheapest probe that builds nothing, and the
 only one Principle 12 allows before an offer exists.
@@ -137,7 +170,7 @@ direction, not a dead end.
 **Locked at commit:** NOT LOCKED · **on:** —
 
 Thresholds are adopted, but the probe cannot lock until the rest of §1–5 is
-final: §2 still needs the pilot communities and the cost ceiling.
+final: §2 still needs the pilot communities.
 Once those are set, lock §1–5 together and record the commit hash here.
 
 ---
@@ -180,3 +213,4 @@ Once those are set, lock §1–5 together and record the commit hash here.
 | 2026-09-12 | Recast as one playbook run in several pilot communities, with a cross-community comparison | Operator: the work is not bound to a single location. Still unlocked, so this change is allowed |
 | 2026-09-12 | Thresholds adopted as proposed; added the 2-session rule for the 40% bar | Operator adopted the proposals before any data. The session rule stops one group's agreement from carrying a result |
 | 2026-09-12 | Duration set to 6 weeks | Operator decision |
+| 2026-09-12 | Cost ceiling set: $12,500 cash for up to 3 communities, 40 person-hours each | Operator adopted the proposed estimate; assumptions recorded in §2 |
