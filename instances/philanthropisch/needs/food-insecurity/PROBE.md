@@ -29,7 +29,8 @@ delegated to a machine.
 
 | | |
 |---|---|
-| Type | Listening sessions with community members, and structured conversations with providers |
+| Pilot communities | [FILL: 2–3 communities chosen to *differ* — e.g. one urban, one rural, one suburban or small-town — each with a local host organization and someone on the ground to listen] |
+| Type | The same listening playbook run in every pilot community: sessions with community members, and structured conversations with providers |
 | What a provider experiences | A ~45-minute conversation: what they cannot meet, who they turn away and why, what their own data shows, and what would help them most |
 | What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
 | Where they encounter it | At provider sites or a neutral community space participants choose |
@@ -96,6 +97,19 @@ possible gaps is shown.
 | **KILL** (this hypothesis, not the cause) | no gap reaches those bars |
 | **EXTEND** | a gap reaches one bar but not the other: permitted once, **[proposal: 3]** more weeks, same thresholds |
 
+The rules above are applied **in each pilot community separately**. The results
+are then compared:
+
+| Across communities | Finding |
+|---|---|
+| The same gap PROMOTEs in ≥ **[proposal: 2]** communities | **Shared gap.** Candidate for an offer designed to work in many places |
+| A gap PROMOTEs in one community only | **Local gap.** Candidate for backing that community's providers, not for a scalable offer |
+| Different gaps PROMOTE in different communities | Record each as local; no shared offer yet |
+| Nothing PROMOTEs anywhere | KILL, as below |
+
+A playbook that cannot be run the same way in a second community was not a
+playbook. Differences in how it had to be run are recorded in §9.
+
 **An important kind of KILL:** if the converging gaps are ones providers say they
 could close with more resources, the finding is *support existing providers*.
 That is recorded as the result in §8, and becomes its own Need Brief. It is a
@@ -139,3 +153,4 @@ direction, not a dead end.
 | Date | Change | Why |
 |---|---|---|
 | 2026-09-12 | Probe drafted, thresholds proposed, not locked | First listening probe for `philanthropisch` |
+| 2026-09-12 | Recast as one playbook run in several pilot communities, with a cross-community comparison | Operator: the work is not bound to a single location. Still unlocked, so this change is allowed |

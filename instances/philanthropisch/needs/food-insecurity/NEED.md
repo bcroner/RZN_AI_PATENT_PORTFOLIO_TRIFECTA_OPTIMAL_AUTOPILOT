@@ -8,14 +8,19 @@ operator named a cause; nobody has yet asked the people living it. Per
 Principle 12, this brief's first job is to say plainly what we do not know, and
 how we will find out without deciding on anyone's behalf.
 
-**Location:** [FILL: city / county / neighborhood]. Nearly every data source
-below is local, so this is the first blank to fill.
+**Scope: not bound to one location.** The need is general. Its *shape* is local,
+though: which gap matters differs between, say, a rural county with no grocery
+store and a city where pantry hours clash with shift work. So evidence is
+gathered in several deliberately different pilot communities (see
+[PROBE.md](PROBE.md) §2), and the comparison between them is itself evidence. A
+gap that converges across communities points toward an offer that can scale; a
+gap found in only one points toward backing that community's own providers.
 
 ---
 
 ## 1. The need, in one sentence
 
-> A household in [FILL: location] that runs short of food, or of money for food,
+> A household, in any community, that runs short of food, or of money for food,
 > and cannot get what it needs from the help that already exists, because of
 > **[unknown: the specific gap this brief exists to find]**.
 
@@ -28,8 +33,8 @@ gap. Filling that blank is the purpose of the probe.
 
 | | |
 |---|---|
-| The people | Households in [FILL: location] that experience food insecurity |
-| Roughly how many | **Unknown.** To pull: Feeding America *Map the Meal Gap* county estimates; USDA ERS *Food Environment Atlas*; the local school district's free and reduced-price meal eligibility rate; the regional food bank's annual report |
+| The people | Households that experience food insecurity, starting in the pilot communities named in [PROBE.md](PROBE.md) §2 |
+| Roughly how many | **Unknown.** To pull nationally: USDA ERS household food security reports; Feeding America *Map the Meal Gap*. Per pilot community: county estimates, USDA ERS *Food Environment Atlas*, school free and reduced-price meal eligibility, the regional food bank's annual report |
 | How we would reach them | Through people they already trust: the regional food bank and its partner pantries, school family liaisons, WIC clinics, 211, faith and mutual-aid groups. Never by cold outreach |
 | Who is *not* included, and why | People in shelters, hospitals, or incarceration, who are served through separate institutional systems. Out of scope for this first brief; worth revisiting |
 
@@ -150,6 +155,10 @@ need*).
 > and `philanthropisch` would close it better by acting directly than by funding
 > or supporting those providers.
 
+Because the scope spans communities, the assumption has a second half: that at
+least one such gap is *shared* across different communities, rather than every
+community's gap being its own.
+
 The need itself is not the risky part. The risky part is whether a *new* actor is
 the right answer. A finding that the best move is to back the food bank is a real
 and useful result, not a failure.
@@ -178,3 +187,4 @@ and useful result, not a failure.
 | Date | Change | Why |
 |---|---|---|
 | 2026-09-12 | Brief drafted | Operator named local food insecurity as the first cause for `philanthropisch` |
+| 2026-09-12 | Scope widened from one location to multiple pilot communities | Operator: the work is not bound to a single location |
