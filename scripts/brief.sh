@@ -48,9 +48,13 @@ while IFS= read -r review; do
       [ -z "$branch" ] || decide+=" → \`$branch\`"
       decide+=$'\n'
       ;;
-    REVISE|KILL)
+    REVISE)
       n_decide=$(( n_decide + 1 ))
-      decide+="$n_decide. **$task** — $verdict. ${why:-no reason recorded} → re-dispatch?"$'\n'
+      decide+="$n_decide. **$task** — REVISE. ${why:-no reason recorded} → re-dispatch with the findings attached?"$'\n'
+      ;;
+    KILL)
+      n_decide=$(( n_decide + 1 ))
+      decide+="$n_decide. **$task** — KILL. ${why:-no reason recorded} → re-specify in the cockpit hours."$'\n'
       ;;
     HALTED)
       n_answer=$(( n_answer + 1 ))
@@ -68,7 +72,9 @@ done < <(find "$night_dir" -name review.json 2>/dev/null | sort)
 unjudged=""; n_unjudged=0
 while IFS= read -r oc; do
   d="$(dirname "$oc")"
-  [ -f "$d/review.json" ] && continue
+  # A candidate is judged either directly (a halt writes its own review.json)
+  # or by its task-level verdict, which is where judge.sh writes.
+  if [ -f "$d/review.json" ] || [ -f "$(dirname "$d")/review.json" ]; then continue; fi
   n_unjudged=$(( n_unjudged + 1 ))
   unjudged+="- $(basename "$(dirname "$d")")/$(basename "$d") — ran to '$(cat "$oc")', no verdict"$'
 '

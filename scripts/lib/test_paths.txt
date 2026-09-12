@@ -1,0 +1,9 @@
+# A changed path matching any of these is treated as test code (Judge §5).
+(^|/)tests?/
+(^|/)spec/
+_test\.[a-z]+$
+\.test\.[a-z]+$
+_spec\.[a-z]+$
+\.spec\.[a-z]+$
+(^|/)test_[^/]+$
+(^|/)conftest\.py$

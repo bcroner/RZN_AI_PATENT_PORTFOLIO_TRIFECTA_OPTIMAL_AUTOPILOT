@@ -9,6 +9,7 @@ and brand #40 (Principle 8).
 | `bootstrap.sh <venture>` | Prepares the environment, then proves the green bar | §1–2 |
 | `dispatch.sh <venture> <task.yml>` | Runs one task as N isolated candidates | §4–5 |
 | `halt.sh --venture <v> --task <id> --reason "..."` | Stops cleanly and files a question | §6 |
+| `judge.sh <venture> [--night D] [--task T]` | Three gates: admissibility, adversarial panel, selection | Judge 1-3 |
 | `brief.sh <venture> [date]` | Assembles the Morning Brief from the night's verdicts | Judge §6 |
 
 `lib/common.sh` holds the shared library; `lib/parse_task.awk` and
@@ -35,7 +36,7 @@ be dispatched until it passes.
 ## A night
 
 ```bash
-./scripts/dispatch.sh <venture> instances/<venture>/tasks/<id>.yml
+./scripts/dispatch.sh <venture> instances/<venture>/tasks/<id>.yml   # judges automatically when HARNESS_JUDGE_CMD is set
 ./scripts/brief.sh <venture>
 ```
 
@@ -92,3 +93,38 @@ too large and should be split in the cockpit hours.
 - **Candidate isolation is a git worktree**, not a container. Process, network,
   and filesystem isolation beyond the worktree are the instance's job via
   `HARNESS_BOOTSTRAP` and the environment it builds.
+
+---
+
+## What the Judge refuses to do
+
+`judge.sh` runs three gates. Gate 1 is mechanical and no model opinion overrides
+it; gate 2 is adversarial and defaults to rejection; gate 3 selects among
+survivors without discarding the losers.
+
+Automatic kills at gate 1, in the order checked: an incomplete evidence bundle,
+a run that never reached green, a failed acceptance criterion, an empty diff, a
+secret in the added lines, a forbidden path, deletions inside test files, an
+oversized diff with no split rationale, and a green bar that passed during the
+run but fails an independent re-run (a flake, which is a Harness P0 rather than
+a candidate to ship).
+
+It never merges, deploys, deletes a losing branch, or emits SHIP with an
+unresolved blocking finding.
+
+## Known limits of the Judge
+
+- **The panel is only as good as the reviewer.** A weak or over-agreeable
+  reviewer rubber-stamps, and the calibration table in `JUDGE.md` section 8 is
+  how you find out. Prefer a different model from the one that wrote the code.
+- **An unparseable or failed review counts as refuted.** Deliberate: a broken
+  `HARNESS_REVIEWER_CMD` surfaces as everything being refuted, rather than as
+  everything quietly passing.
+- **Test-deletion detection is path-based and conservative.** A legitimate test
+  refactor will be killed. That work belongs in the cockpit hours, or behind
+  `HARNESS_ALLOW_TEST_DELETIONS=1` for that one task.
+- **Secret detection is pattern-based.** It catches common key formats, not a
+  password someone invented. A backstop, not a guarantee.
+- **`fit` is the weakest lens and the most important.** Whether a change serves
+  the thesis is precisely the judgment the trifecta cannot fully automate. Treat
+  a `fit` refutation as strong signal and a `fit` pass as weak assurance.
