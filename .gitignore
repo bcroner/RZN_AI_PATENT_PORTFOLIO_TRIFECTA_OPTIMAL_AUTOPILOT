@@ -1,0 +1,2 @@
+# Candidate worktrees are transient; evidence bundles under nights/ are not.
+instances/*/.worktrees/

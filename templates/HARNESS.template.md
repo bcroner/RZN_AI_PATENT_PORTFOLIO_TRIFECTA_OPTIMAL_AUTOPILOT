@@ -94,7 +94,7 @@ context:
 **Dispatch command:**
 
 ```bash
-[FILL: e.g. ./scripts/dispatch.sh instances/<venture>/tasks/<id>.yml]
+./scripts/dispatch.sh <venture> instances/<venture>/tasks/<id>.yml
 ```
 
 ---
@@ -119,7 +119,7 @@ cockpit hours.
 ## 6. Halt protocol
 
 ```bash
-[FILL: e.g. ./scripts/halt.sh --task <id> --reason "<one line>" --detail <file>]
+./scripts/halt.sh --venture <v> --task <id> --reason "<one line>" [--detail <file>]
 ```
 
 Appends to `instances/<venture>/QUESTIONS.md` and stops the run cleanly,
