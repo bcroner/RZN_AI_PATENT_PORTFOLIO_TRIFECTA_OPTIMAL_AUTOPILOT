@@ -29,7 +29,7 @@ delegated to a machine.
 
 | | |
 |---|---|
-| Pilot communities | **Profile adopted; specific places and hosts not yet named.** See *Choosing the pilots* below. P1: [FILL] · P2: [FILL] · P3: [FILL] |
+| Pilot communities | **Profile adopted; specific places and hosts not yet named.** See *Choosing the pilots* below; leads tracked in [PILOTS.md](PILOTS.md). P1: [FILL] · P2: [FILL] · P3: [FILL] |
 | Type | The same listening playbook run in every pilot community: sessions with community members, and structured conversations with providers |
 | What a provider experiences | A ~45-minute conversation: what they cannot meet, who they turn away and why, what their own data shows, and what would help them most |
 | What a community member experiences | An invitation from a provider they already know; a ~60-minute small-group or one-to-one conversation; paid for their time; food provided; anonymous; told at the start that nothing is being offered yet and what happens with what they say |
