@@ -15,6 +15,32 @@ broken (Principle 10).
 
 ---
 
+## Upstream: finding the work
+
+The trifecta builds what a Charter says to build. Two more templates sit one
+step earlier, and gather the evidence for *whether* to write that Charter at all
+(PRINCIPLES, "Sensing demand").
+
+| Stage | File | Answers | Written by |
+|---|---|---|---|
+| Hypothesize | [NEED_BRIEF](NEED_BRIEF.template.md) | Who needs what, and how do we know? | Fleet or operator; judged before probing |
+| Test | [PROBE](PROBE.template.md) | Did people actually act on it? | Fleet designs; **operator launches** |
+
+The loop: a Need Brief that survives the Judge gets a Probe. The Probe's pass and
+kill thresholds are committed to git before launch. A Probe that clears its bar
+becomes a draft Charter in the Morning Brief, and the operator decides.
+
+```bash
+mkdir -p instances/<venture>/needs/<id>
+cp templates/NEED_BRIEF.template.md instances/<venture>/needs/<id>/NEED.md
+cp templates/PROBE.template.md      instances/<venture>/needs/<id>/PROBE.md
+```
+
+Most briefs should die at the Judge and most probes at their thresholds. That is
+the loop working, not failing.
+
+---
+
 ## Starting a venture
 
 ```bash
@@ -43,6 +69,9 @@ instances/<venture>/
   HARNESS.md          # leg 2 — how it gets done and proven
   JUDGE.md            # leg 3 — what verdict gets rendered
   QUESTIONS.md        # the halt queue; burned down each morning
+  needs/<id>/
+    NEED.md           # a hypothesis about who needs what
+    PROBE.md          # its pre-registered test and results
   tasks/<id>.yml      # dispatched units of overnight work
   nights/<date>/
     BRIEF.md          # the fifteen-minute morning read

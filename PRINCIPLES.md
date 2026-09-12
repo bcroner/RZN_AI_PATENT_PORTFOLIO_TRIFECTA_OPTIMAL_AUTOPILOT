@@ -119,6 +119,22 @@ rule whose reason is lost cannot be safely broken, and every inheritor will need
 to break some of them. A blueprint that cannot be modified is a cage, and this
 is meant to be the opposite of a cage.
 
+### 11. Meet needs; never manufacture wants
+
+A machine rewarded for sign-ups will eventually learn to *create* desire rather
+than serve it. Engagement farming is the easiest thing to optimize and the worst
+thing to build. Any offer whose principal effect is to produce the want it then
+satisfies is killed, however well it measures. The test: would this need still
+exist if we had never built anything?
+
+### 12. Offer, never impose
+
+"Delivered without being asked" means *offered* without being asked. Every
+anticipatory delivery can be declined, can be undone, and shows the person why
+they received it. The people being served are a source of evidence, not merely
+its subject. Deciding on someone's behalf what they need, without asking them,
+is the oldest failure of charity, and a machine only lets it scale.
+
 ---
 
 ## The eligibility sort
@@ -145,3 +161,45 @@ Getting this sort right is most of the engineering.
 Skip it, and the machine will confidently deliver eight hours of beautifully
 tested work aimed at the wrong target — which is worse than delivering nothing,
 because the operator now has reason to trust it.
+
+---
+
+## Sensing demand
+
+The eligibility sort keeps *whether anyone wants this* cockpit-required, and it
+stays that way. The decision is never delegated. What the machine takes over is
+the gathering of evidence for that decision, so the operator decides on facts
+collected overnight rather than on hunches.
+
+It is the same machine one step upstream. The fleet produces candidate
+*solutions*; sensing produces candidate *Charters*.
+
+| Stage | What happens | Artifact | Who acts |
+|---|---|---|---|
+| 1. Sense | Read public and consented signals: repeated complaints, homemade workarounds, search trends, published needs assessments, the support inboxes of running ventures | raw signals | fleet, overnight |
+| 2. Hypothesize | Each promising signal becomes a structured claim about who hurts and why | [Need Brief](templates/NEED_BRIEF.template.md) | fleet |
+| 3. Judge | Briefs compete; the Judge asks about evidence, who asked, harm, reach, fit, and manufactured wants | Need Brief verdict | Judge |
+| 4. Probe | The cheapest honest test of the brief's riskiest assumption, with thresholds fixed before launch | [Probe](templates/PROBE.template.md) | fleet builds; **operator approves launch** |
+| 5. Measure | Count what people did, never what they said | Probe results | fleet |
+| 6. Promote | A probe that clears its pre-set bar arrives as a draft Charter | draft Charter | **operator decides** |
+
+### Rules of evidence
+
+- **Revealed beats stated beats inferred.** A sign-up outranks a survey answer,
+  which outranks a model's guess. A brief resting only on inference does not
+  advance.
+- **Thresholds are written before launch.** Pass and kill lines are committed to
+  git before a probe goes live. Moving them afterwards voids the probe. This is
+  the only defence against talking ourselves into a flop.
+- **Only public or consented data.** No signal is built on watching individuals
+  who did not agree to be watched.
+- **Launching a probe is public, so it is gated.** The fleet may build a probe
+  overnight; only the operator may put it in front of people (Charter §6).
+- **Probes are honest.** No fake scarcity, no pretending something exists that
+  does not, no dark patterns. A person who meets a probe is told what it is.
+- **Where the people served can be asked, they are asked.** For a venture whose
+  outcome is impact rather than revenue, listening to the affected community is
+  a required signal source, not an optional one (Principle 12).
+- **Killing is cheap and expected.** Most briefs should die at the Judge and most
+  probes should die at their thresholds. A pipeline that promotes everything is
+  miscalibrated, not successful.

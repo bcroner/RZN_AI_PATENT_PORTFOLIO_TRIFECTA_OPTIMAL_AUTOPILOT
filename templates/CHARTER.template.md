@@ -20,6 +20,13 @@ not applicable, write *why* rather than removing it.
 **The test:** if an agent can read this sentence and still build the wrong
 thing, it is not specific enough yet.
 
+**Evidence of need:** [FILL: link to the `PROBE.md` whose results promoted this
+venture — or write *"none: founded on operator judgment"*]
+
+Both answers are legitimate. The second one simply means this Charter carries
+an untested assumption, and the first probe worth running is the one that tests
+it.
+
 ---
 
 ## 2. Outcome — what "a running, working company" means here
