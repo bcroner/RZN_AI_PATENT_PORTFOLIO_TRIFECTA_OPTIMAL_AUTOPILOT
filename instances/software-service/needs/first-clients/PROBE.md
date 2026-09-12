@@ -91,7 +91,7 @@ could be machine-checked. If both pilots pass the money test but neither fits th
 autopilot, the verdict is PROMOTE with a warning: this may be a good consulting
 business rather than the autopilot venture.
 
-**Locked at commit:** NOT LOCKED · **on:** —
+**Locked at commit:** `ab41494` · **on:** 2026-09-12
 
 ---
 
