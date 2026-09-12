@@ -34,7 +34,7 @@ gap. Filling that blank is the purpose of the probe.
 | | |
 |---|---|
 | The people | Households that experience food insecurity, starting in the pilot communities named in [PROBE.md](PROBE.md) §2 |
-| Roughly how many | **Unknown.** To pull nationally: USDA ERS household food security reports; Feeding America *Map the Meal Gap*. Per pilot community: county estimates, USDA ERS *Food Environment Atlas*, school free and reduced-price meal eligibility, the regional food bank's annual report |
+| Roughly how many | **Nationally: 47.9 million people in food-insecure households, including 14.1 million children; 13.7% of households (USDA ERS, 2024 data).** See [DATA-national.md](DATA-national.md). Per pilot community: **unknown.** Sources pulled nationally: USDA ERS household food security reports; Feeding America *Map the Meal Gap*. Per pilot community: county estimates, USDA ERS *Food Environment Atlas*, school free and reduced-price meal eligibility, the regional food bank's annual report |
 | How we would reach them | Through people they already trust: the regional food bank and its partner pantries, school family liaisons, WIC clinics, 211, faith and mutual-aid groups. Never by cold outreach |
 | Who is *not* included, and why | People in shelters, hospitals, or incarceration, who are served through separate institutional systems. Out of scope for this first brief; worth revisiting |
 
@@ -61,10 +61,14 @@ lack of fresh food; complex enrollment; stigma. The probe must listen for
 
 ## 4. Evidence
 
-Nothing has been gathered yet. These are the sources to gather from, pre-classed.
+National figures are gathered; nothing local is yet. Detail and sources in
+[DATA-national.md](DATA-national.md).
 
 | Signal | Source | Kind | Date | Link |
 |---|---|---|---|---|
+| 13.7% of households food insecure; 47.9M people incl. 14.1M children (2024) | USDA ERS, ERR-358 | stated (survey) | gathered 2026-09-12 | [DATA-national §1](DATA-national.md) |
+| ~25M food-insecure people, nearly half, have incomes too high for federal nutrition assistance (2024) | Feeding America, *Map the Meal Gap 2026* | inferred (modelled) | gathered 2026-09-12 | [DATA-national §3](DATA-national.md) |
+| SNAP eligibility narrowed and state costs rising under H.R. 1 | NACo summary of P.L. 119-21 | context, not evidence of need | gathered 2026-09-12 | [DATA-national §4](DATA-national.md) |
 | Visits, turn-aways, waitlists, unmet requests | Regional food bank and partner pantries | revealed | not yet gathered | |
 | Food-assistance call volume and unmet referrals | 211 | revealed | not yet gathered | |
 | Free and reduced-price meal eligibility | School district | revealed | not yet gathered | |
@@ -73,8 +77,9 @@ Nothing has been gathered yet. These are the sources to gather from, pre-classed
 | What providers say they cannot meet | Provider conversations (probe) | stated | not yet gathered | |
 | What people living it say | Listening sessions (probe) | stated | not yet gathered | |
 
-**Admissibility today:** zero revealed signals gathered, so this brief **may not
-advance to an offer probe**. The listening probe beside it exists to gather
+**Admissibility today:** the national figures are stated or modelled, and zero
+revealed signals have been gathered, so this brief **may not advance to an offer
+probe**. The listening probe beside it exists to gather
 them, and its design requires provider data to corroborate what people say.
 
 **Source rule:** public or consented data only. Nothing about any identifiable
@@ -97,10 +102,19 @@ built.
 
 ## 6. Why now
 
-**Unknown.** To check locally: recent changes to SNAP or WIC rules or funding;
-local food price movements; closures of a grocery store or a pantry; changes in
-the food bank's supply. Every one of these is to be verified from current
-sources, not assumed.
+**Nationally, two things changed** (detail in [DATA-national §4](DATA-national.md)):
+
+- **SNAP rules narrowed under H.R. 1.** Work requirements now reach adults up to
+  64 and parents of children 14 and over; exemptions for veterans, people
+  experiencing homelessness, and former foster youth were removed; some
+  noncitizens lost eligibility from 2025-11-01; states' share of administrative
+  costs rises to 75% from 2026-10-01. Rising pantry demand is *predicted*, not
+  yet shown.
+- **The official national survey ended.** USDA's 2024 report is the last, so
+  local provider records may soon be the best evidence available anywhere.
+
+**Locally: unknown.** Per pilot community, check food prices, grocery store or
+pantry closures, and changes in the food bank's supply.
 
 ---
 
@@ -188,3 +202,4 @@ and useful result, not a failure.
 |---|---|---|
 | 2026-09-12 | Brief drafted | Operator named local food insecurity as the first cause for `philanthropisch` |
 | 2026-09-12 | Scope widened from one location to multiple pilot communities | Operator: the work is not bound to a single location |
+| 2026-09-12 | National data added to §2, §4, §6 | First evidence gathered; see DATA-national.md |

@@ -124,7 +124,8 @@ direction, not a dead end.
 - [ ] §1–5 final numbers set by the operator, committed, hash recorded in §5
 - [ ] All §3 honesty boxes ticked
 - [ ] Cost ceiling acceptable
-- [ ] Referral sheet and discussion guide prepared and reviewed
+- [ ] [Discussion guide](GUIDE.md) reviewed with each community's host organization
+- [ ] [Referral sheet](REFERRALS.template.md) filled in for each community, every local listing confirmed by phone
 
 **Approved by:** — · **Date:** — · **Goes live:** — · **Ends:** —
 
