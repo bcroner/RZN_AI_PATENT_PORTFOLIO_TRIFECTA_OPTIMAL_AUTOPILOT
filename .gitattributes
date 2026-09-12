@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Shell scripts and awk programs must stay LF even on Windows checkouts.
+# A CRLF shebang ("#!/usr/bin/env bash\r") is not executable.
+*.sh   text eol=lf
+*.awk  text eol=lf
+*.template text eol=lf
