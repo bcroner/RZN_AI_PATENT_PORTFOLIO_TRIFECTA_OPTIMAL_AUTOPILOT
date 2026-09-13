@@ -10,7 +10,7 @@
 
 This Pilot Project Agreement ("Agreement") is made on **[FILL: date]** between:
 
-**Provider:** [FILL: your legal name, or your business entity's name], of [FILL: address] ("Provider"), and
+**Provider:** RZN AI, LLC, a [FILL: state of formation] limited liability company, of [FILL: address] ("Provider"), and
 
 **Client:** [FILL: client's legal business name], of [FILL: address] ("Client").
 
@@ -96,10 +96,11 @@ maintain it as part of the Deliverables.
 6.4 **Open-source components** included in the Deliverables remain under their own
 licenses, which Provider will list at delivery.
 
-6.5 **Patents.** The Deliverables will not include any of Provider's patented or
-patent-pending technology unless Exhibit A says so and a separate written license
-covers it. Nothing in this Agreement grants any right under Provider's patents or
-patent applications.
+6.5 **Patents.** The Deliverables will not include any patented or patent-pending
+technology owned by Provider, its members, or its affiliates unless Exhibit A
+says so and a separate written license covers it. Nothing in this Agreement
+grants any right under any patent or patent application owned by Provider, its
+members, or its affiliates.
 
 6.6 **No lock-in.** Client may maintain, change, or hand the Deliverables to anyone
 else, at any time, without Provider's permission.
@@ -199,9 +200,11 @@ about this project. Changes must be in writing under section 5.
 
 ---
 
-**Provider**
+**Provider: RZN AI, LLC**
 
-Signature: ______________________ Name: [FILL] Title: [FILL] Date: ________
+By: ______________________ Name: [FILL] Title: [FILL: e.g. Managing Member] Date: ________
+
+*Sign as an officer or member of the LLC, never in your personal capacity.*
 
 **Client**
 
@@ -268,8 +271,9 @@ Client signature: ______________________ Date: ________
 
 Questions to ask in the review:
 
-1. **Signing as an individual or a business.** Should the Provider be an LLC or
-   other entity, rather than signing personally, to limit personal liability?
+1. **Signing through RZN AI, LLC.** Is the LLC set up so that signing through it
+   actually limits the operator's personal liability (good standing, operating
+   agreement, separate bank account, signature block)?
 2. **State law.** Anything in this template that is unenforceable or needs changing
    in the operator's state, including the liability cap (section 10) and the
    refund terms (sections 4.5, 11).
@@ -277,11 +281,13 @@ Questions to ask in the review:
    disclosure given current U.S. Copyright Office guidance and case law?
 4. **AI services' own terms.** Do the terms of the AI services named in Exhibit B
    let the client own the output, and how do they treat submitted data?
-5. **Patents.** Does section 6.5 adequately protect the operator's pending patent
-   application(s), including 19/441,700?
+5. **Patents.** Are 19/441,700 and 19/439,377 owned by the operator personally or
+   assigned to RZN AI, LLC? Does section 6.5 protect them either way?
 6. **Sales tax.** Whether custom software development is taxable in the relevant
    states (also a question for an accountant).
 7. **Insurance.** Whether professional liability (errors and omissions) insurance
    is advisable before taking paid work.
 8. **Early termination (11.2).** A fair, clear way to price work completed before
    a client ends the project early.
+9. **Raising investment.** What securities rules apply before RZN AI, LLC invites
+   investors, and what must not be said publicly until then?
