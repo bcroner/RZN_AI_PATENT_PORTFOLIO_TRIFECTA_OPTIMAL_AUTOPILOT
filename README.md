@@ -10,7 +10,7 @@ I wish to make it easier for my children out there to find the means to provide 
 | [PRINCIPLES.md](PRINCIPLES.md) | The governing constraints. Read first. Where a later document conflicts with it, it wins. |
 | [templates/](templates/) | The trifecta — [Charter](templates/CHARTER.template.md), [Harness](templates/HARNESS.template.md), [Judge](templates/JUDGE.template.md) — and upstream of it, the [Need Brief](templates/NEED_BRIEF.template.md) and [Probe](templates/PROBE.template.md) that find what is worth building. |
 | [scripts/](scripts/) | The harness: bootstrap, dispatch, halt, judge, and the Morning Brief. |
-| [app/](app/) | A guided six-step web app (Django + Angular) that walks anyone through the method, enforcing each rule. |
+| [app/](app/) | Moved to its own public repository: the [Autopilot app](https://github.com/bcroner/Autopilot-App), a guided six-step web app for the method. The folder notes how to connect it to this harness. |
 | [buildouts/](buildouts/) | Moved to its own public repositories: the [Open Buildouts app](https://github.com/bcroner/Open-Buildouts) and the [RZN AI Open Buildout proposal](https://github.com/bcroner/RZN_AI_Open_Buildout). |
 | `instances/` | One directory per venture. Filled copies of the three, plus tasks, questions, and nightly evidence. |
 
