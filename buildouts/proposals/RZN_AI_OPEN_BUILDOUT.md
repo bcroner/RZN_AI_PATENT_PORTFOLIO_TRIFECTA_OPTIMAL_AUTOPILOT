@@ -57,8 +57,7 @@ direct cost of any physical goods sold.
 **Why net, not gross.** Many businesses keep only a small share of gross revenue after
 costs. A 50% royalty on *gross* revenue would leave many of them losing money on every
 sale, so nobody would build. Splitting *net* receipts keeps building worthwhile.
-[Decision for RZN AI: net receipts as defined here, net profit, or gross revenue.
-Discuss with a lawyer and an accountant.]
+*Decided by RZN AI on 2026-09-19: the split applies to Net Receipts as defined above.*
 
 **The same for everyone.** Every Builder gets the same split and the same terms, with no
 exclusive deals and no special rates. It's the same fair, reasonable and
@@ -84,17 +83,31 @@ non-discriminatory principle the app enforces for prices.
 
 ## 5. The People's Share: who "my people" are
 
-The 10% has to go to people defined **objectively**, so it can't be steered to favorites
-and nobody has to ask for it. Two options, both compatible with the app:
+The 10% goes to people defined **objectively**, so it can't be steered to favorites and
+nobody has to ask for it.
 
-- **Option A: the people who built it (recommended).** Each quarter, a buildout's 10% is
-  divided among the contributors whose work was accepted in that buildout during the
-  quarter, in proportion to what they were paid for it. Someone whose contribution helps
-  a product sell keeps sharing in its success.
-- **Option B: through `philanthropisch`.** The 10% funds its no-strings giving, under its
-  Charter: help carries no conditions, no repayment, and no faith requirement.
+*Decided by RZN AI on 2026-09-19: the People's Share goes to the people who built it.*
 
-[Decision for RZN AI: A, B, or a fixed mix.]
+**The rule.** Each quarter, a buildout's 10% is divided among **every contributor whose
+work has ever been accepted in that buildout**, in proportion to the total they have been
+paid for accepted work there. Someone whose contribution helps a product sell keeps
+sharing in its success for as long as it earns, including after they stop contributing.
+
+**Worked example.** A buildout earns $20,000 in Net Receipts in a quarter, so the People's
+Share is $2,000. Over its life, Ana has been paid $600 for accepted work, Ben $300 and
+Cy $100, for $1,000 in total. Ana receives $1,200, Ben $600 and Cy $200.
+
+**When a buildout has no contributors yet,** its People's Share is held and added to the
+next quarter's. If a buildout still has no accepted contributions after four quarters,
+the held amount goes to `philanthropisch` for its no-strings giving, under its Charter:
+no conditions, no repayment, no faith requirement.
+
+**Keeping it fair:**
+- Only work **accepted** under the Bill of Rights counts, including work accepted
+  automatically when a brand didn't decide in time.
+- Contributors can't be added or removed by hand. The share follows the payment records.
+- Every quarter's calculation is published to that buildout's contributors, so anyone
+  can check their own figure.
 
 Either way, **the People's Share is a bonus, not a wage.** No one should rely on it to
 pay rent until it's actually arriving.
