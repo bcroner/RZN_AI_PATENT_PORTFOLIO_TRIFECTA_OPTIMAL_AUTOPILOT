@@ -8,7 +8,7 @@ I wish to make it easier for my children out there to find the means to provide 
 | | |
 |---|---|
 | [Autopilot Method](https://github.com/bcroner/Autopilot-Method) | Moved to its own public repository: the principles, the templates (Charter, Harness, Judge, Need Brief, Probe), and the harness scripts. [PRINCIPLES.md](PRINCIPLES.md), [templates/](templates/) and [scripts/](scripts/) here point to it. |
-| [app/](app/) | Moved to its own public repository: the [Autopilot app](https://github.com/bcroner/Autopilot-App), a guided six-step web app for the method. The folder notes how to connect it to this harness. |
+| [app/](app/) | Moved to its own public repository: the [Autopilot app](https://github.com/bcroner/Autopilot-App), a guided six-step web app for the method. The folder notes how to connect it to the harness. |
 | [buildouts/](buildouts/) | Moved to its own public repositories: the [Open Buildouts app](https://github.com/bcroner/Open-Buildouts) and the [RZN AI Open Buildout proposal](https://github.com/bcroner/RZN_AI_Open_Buildout). |
 | [instances/](instances/) | One directory per venture. Each current venture has moved to its own public repository, and its folder here points there. |
 
