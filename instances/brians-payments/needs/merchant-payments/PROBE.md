@@ -23,7 +23,7 @@ only.
 | | |
 |---|---|
 | Merchant side | Conversations with **12** merchants across the three classes, about what they pay now, what's gone wrong, and whether they'd sign a letter of intent at a published fee schedule |
-| Partner side | Conversations with **5** potential partners (sponsor banks, card acquirers, or established payment facilitators) about partnering and their requirements |
+| Partner side | Conversations with **5** potential partners (sponsor banks, card acquirers, or established payment facilitators) about partnering and their requirements, **including whether they would ever approve independent operators on the model** (Charter, *Growth*) |
 | Cost ceiling | Operator time, plus **one** consultation with a financial-services lawyer before any partner conversation |
 | Duration | **8 weeks**, fixed |
 
