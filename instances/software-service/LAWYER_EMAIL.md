@@ -2,7 +2,7 @@
 
 > Draft, not yet sent. Fill the brackets.
 > **Before sending:** delete the draft box and the "Notes for the lawyer" section
-> from [PILOT_AGREEMENT.template.md](PILOT_AGREEMENT.template.md) and attach it.
+> from [PILOT_AGREEMENT.template.md](https://github.com/bcroner/Software-Service-Venture/blob/main/PILOT_AGREEMENT.template.md) and attach it.
 > Send to a small business or contracts attorney licensed in your state; the
 > state bar's lawyer referral service can help find one.
 > **Don't promote any investment opportunity publicly until question 9 is answered.**
