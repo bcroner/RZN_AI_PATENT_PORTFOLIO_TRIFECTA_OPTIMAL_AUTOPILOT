@@ -5,7 +5,7 @@ Paid work from established brands, with no application and no permission needed.
 A brand publishes one open agreement and posts paid opportunities. Anyone can read it,
 opt in, and contribute. Django API (`backend/`) and Angular UI (`frontend/`).
 
-**Proposal:** [the RZN AI Open Buildout](proposals/RZN_AI_OPEN_BUILDOUT.md), with a
+**Proposal:** [the RZN AI Open Buildout](https://github.com/bcroner/RZN_AI_Open_Buildout), with a
 50 / 40 / 10 split among builders, RZN AI, and the people.
 
 ---
