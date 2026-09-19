@@ -9,15 +9,15 @@ log.
 
 Edit it there, not here, so there is only ever one copy.
 
-## Connecting it to this repository's harness
+## Connecting it to the harness
 
-The public app is written to stand on its own, so it doesn't mention the private harness
-here. To run a task the app produces through this repository's overnight harness, save the
-downloaded task file into the venture's `tasks/` folder and dispatch it:
+To run a task the app produces through the overnight harness from the
+[Autopilot Method](https://github.com/bcroner/Autopilot-Method), save the downloaded task file into the venture's `tasks/` folder
+and dispatch it:
 
 ```bash
 ./scripts/dispatch.sh <venture> instances/<venture>/tasks/<task-slug>.yml
 ```
 
 The app's task files use the format `scripts/lib/parse_task.awk` reads, and were verified
-against it (see `templates/HARNESS.template.md` §4).
+against it (see `templates/HARNESS.template.md` §4 in the method repository).
