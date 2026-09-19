@@ -109,7 +109,7 @@ no conditions, no repayment, no faith requirement.
 - Every quarter's calculation is published to that buildout's contributors, so anyone
   can check their own figure.
 
-Either way, **the People's Share is a bonus, not a wage.** No one should rely on it to
+Whatever it adds up to, **the People's Share is a bonus, not a wage.** No one should rely on it to
 pay rent until it's actually arriving.
 
 ---
