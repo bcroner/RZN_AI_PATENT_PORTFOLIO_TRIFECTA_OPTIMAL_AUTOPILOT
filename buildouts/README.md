@@ -26,13 +26,33 @@ Every agreement includes these, and a brand can't remove them:
 8. This is independent contract work, not employment: paid per accepted contribution,
    not a guaranteed wage, and you handle your own taxes.
 
+## Volunteer mode, for nonprofits only
+
+Nonprofit brands can also post **volunteer** opportunities. Volunteering is only for
+genuine nonprofits: unpaid work for a business isn't volunteering, and the app refuses it.
+
+- A brand declares itself a nonprofit at creation and states the basis (for example
+  tax-exempt status, or a fiscal sponsor). It can't be switched later.
+- Nonprofit agreements carry a **Volunteer Bill of Rights** as well: it never costs you to
+  help; come and go freely; no non-compete; volunteers never replace a paid job; training
+  and safety gear provided free; expenses policy published up front; no faith or political
+  conditions; you're told why if your offer isn't taken up; public thanks only with your
+  consent; minimal personal data.
+- The volunteer expenses policy must be published before the agreement goes live.
+- Volunteer roles pay $0; paid roles must pay more than $0.
+- **Volunteer offers are never accepted automatically.** Paid work left undecided is
+  accepted, so nobody's pay depends on silence. A volunteer offer left undecided is shown as
+  "no reply" instead, so nobody ends up on a task without the training it needs.
+- Volunteer help can't be marked paid and never counts toward money owed.
+- For-profit agreements are unchanged, word for word, so their fingerprints stay valid.
+
 ## What the app enforces
 
 | Rule | How |
 |---|---|
 | Terms can't change under you | Published agreements are fingerprinted (SHA-256) and locked; changes require a new version, which you must opt into separately |
 | Tampered terms are caught | If a published agreement's text no longer matches its fingerprint, opt-ins and new work are blocked and its opportunities disappear from the board |
-| No unpaid work | Opportunities must pay more than $0; paid work can't be posted before an agreement is published |
+| No unpaid work for businesses | Paid opportunities must pay more than $0; unpaid volunteer roles are allowed only for nonprofits; nothing can be posted before an agreement is published |
 | Pay is locked | The rate is fixed at the moment you submit |
 | Decisions come with reasons | Rejecting requires a written reason |
 | Silence means yes | Work still undecided at the end of the review window becomes "accepted automatically" (capped at 30 days) |

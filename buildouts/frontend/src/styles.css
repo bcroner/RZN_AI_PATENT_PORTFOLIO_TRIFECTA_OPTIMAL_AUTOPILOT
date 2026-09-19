@@ -64,3 +64,9 @@ details summary { cursor: pointer; color: var(--accent); margin-top: .6rem; }
 .badge.rejected { background: #fbeceb; color: var(--bad); }
 button.link { background: none; color: var(--accent); padding: 0 .3rem; text-decoration: underline; }
 .small { font-size: .85rem; }
+
+/* Volunteer mode */
+.volunteer { color: #6a3fa0; font-weight: 600; }
+.filter button { background: #e9eef3; color: var(--ink); } .filter button.on { background: var(--accent); color: #fff; }
+.badge.no_response { background: #eee; color: var(--muted); }
+details summary { cursor: pointer; color: var(--accent); margin-top: .5rem; }

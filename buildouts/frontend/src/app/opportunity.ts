@@ -11,14 +11,23 @@ import { Api, Contributor, Identity, Opportunity, explain } from './api';
     @if (o(); as o) {
       <a routerLink="/" class="back">← All opportunities</a>
       <h1>{{ o.title }}</h1>
-      <p class="muted">{{ o.brand.name }} · <b class="pay">{{ o.pay_cents / 100 | currency }}</b> per accepted contribution</p>
+      @if (o.kind === 'volunteer') {
+        <p class="muted">{{ o.brand.name }}, a nonprofit · <b class="volunteer">Volunteer</b>
+          @if (o.time_commitment) { · {{ o.time_commitment }} }</p>
+      } @else {
+        <p class="muted">{{ o.brand.name }} · <b class="pay">{{ o.pay_cents / 100 | currency }}</b> per accepted contribution</p>
+      }
       @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
       <section class="card">
-        <h2>The work</h2>
+        <h2>{{ o.kind === 'volunteer' ? 'How you can help' : 'The work' }}</h2>
         <p>{{ o.description }}</p>
-        <h3>How it's judged</h3>
+        <h3>{{ o.kind === 'volunteer' ? 'What "done" looks like' : "How it's judged" }}</h3>
         <p>{{ o.acceptance_criteria }}</p>
+        @if (o.requirements) {
+          <h3>Before you start</h3>
+          <p>{{ o.requirements }} <span class="muted">Anything this requires is provided free.</span></p>
+        }
       </section>
 
       @if (o.agreement; as a) {
@@ -40,6 +49,15 @@ import { Api, Contributor, Identity, Opportunity, explain } from './api';
           <button (click)="optIn()" [disabled]="busy()">I agree to version {{ o.agreement?.version }}: opt me in</button>
         } @else if (!o.is_open) {
           <p>This opportunity is closed.</p>
+        } @else if (o.kind === 'volunteer') {
+          <h2>Offer to help</h2>
+          <p class="muted">{{ o.brand.name }} will confirm, or tell you why not, within
+            {{ o.agreement?.review_days }} days. Offers are never confirmed automatically, so nobody
+            ends up on a task without the training it needs.</p>
+          <form class="stack" (ngSubmit)="submit()">
+            <textarea [(ngModel)]="work" name="work" rows="4" placeholder="When you're available, and any relevant experience"></textarea>
+            <button [disabled]="busy() || !work.trim()">Send offer</button>
+          </form>
         } @else {
           <h2>Submit your contribution</h2>
           <p class="muted">The pay rate is locked when you submit. {{ o.brand.name }} must accept or reject

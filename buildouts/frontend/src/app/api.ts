@@ -2,18 +2,20 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 
 export interface Agreement {
-  id: number; version: number; brand_terms: string; review_days: number; published: boolean;
-  published_at: string | null; content_hash: string; intact: boolean; full_text: string;
+  id: number; version: number; brand_terms: string; review_days: number; expenses_policy: string;
+  published: boolean; published_at: string | null; content_hash: string; intact: boolean;
+  full_text: string;
 }
 export interface Opportunity {
   id: number; title: string; description: string; acceptance_criteria: string; pay_cents: number;
-  is_open: boolean; brand: { id: number; name: string }; agreement_version: number | null;
-  agreement?: Agreement;
+  kind: 'paid' | 'volunteer'; requirements: string; time_commitment: string;
+  is_open: boolean; brand: { id: number; name: string; nonprofit: boolean };
+  agreement_version: number | null; agreement?: Agreement;
 }
 export interface Contribution {
-  id: number; opportunity: { id: number; title: string; brand: string };
+  id: number; opportunity: { id: number; title: string; brand: string; kind: 'paid' | 'volunteer' };
   contributor: { id: number; name: string; contact: string }; work: string; pay_cents: number;
-  status: 'submitted' | 'accepted' | 'rejected' | 'auto_accepted'; reason: string;
+  status: 'submitted' | 'accepted' | 'rejected' | 'auto_accepted' | 'no_response'; reason: string;
   submitted_at: string; deadline: string; decided_at: string | null; paid_at: string | null;
   payment_reference: string; agreement_version: number;
 }
@@ -26,7 +28,8 @@ export interface Contributor {
   owed_cents: number; paid_cents: number;
 }
 export interface Brand {
-  id: number; name: string; description: string; contact: string; agreements: Agreement[];
+  id: number; name: string; description: string; contact: string; nonprofit: boolean;
+  nonprofit_basis: string; agreements: Agreement[];
   opportunities: Opportunity[]; contributions: Contribution[]; owed_cents: number; paid_cents: number;
 }
 
@@ -42,8 +45,14 @@ export const STATUS: Record<string, string> = {
   rejected: 'Not accepted', auto_accepted: 'Accepted automatically: no decision in time',
 };
 
-/** The status a person should see: paid work says paid, not "owed". */
+export const VOLUNTEER_STATUS: Record<string, string> = {
+  submitted: 'Offer sent: waiting for a reply', accepted: 'Confirmed',
+  rejected: 'Not taken up', no_response: 'No reply in time',
+};
+
+/** The status a person should see: paid work says paid, not "owed"; volunteering never mentions pay. */
 export function statusLabel(c: Contribution): string {
+  if (c.opportunity.kind === 'volunteer') return VOLUNTEER_STATUS[c.status] ?? c.status;
   return c.paid_at ? 'Paid' : STATUS[c.status];
 }
 
@@ -63,7 +72,9 @@ export class Identity {
 @Injectable({ providedIn: 'root' })
 export class Api {
   private http = inject(HttpClient);
-  csrf() { return this.http.get<{ bill_of_rights: string[] }>('/api/csrf'); }
+  csrf() {
+    return this.http.get<{ bill_of_rights: string[]; volunteer_bill_of_rights: string[] }>('/api/csrf');
+  }
 
   opportunities() { return this.http.get<{ opportunities: Opportunity[] }>('/api/opportunities'); }
   opportunity(id: number) { return this.http.get<Opportunity>(`/api/opportunities/${id}`); }

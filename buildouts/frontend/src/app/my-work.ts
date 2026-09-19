@@ -26,9 +26,9 @@ import { Api, Contributor, Identity, explain, statusLabel } from './api';
           <div class="row-item">
             <div><b>{{ c.opportunity.title }}</b> · {{ c.opportunity.brand }}
               <span class="badge {{ c.paid_at ? 'accepted' : c.status }}">{{ label(c) }}</span></div>
-            <div class="muted">{{ c.pay_cents / 100 | currency }} ·
-              submitted {{ c.submitted_at | date: 'medium' }}
-              @if (c.status === 'submitted') { · decision due by {{ c.deadline | date: 'medium' }} }
+            <div class="muted">{{ c.opportunity.kind === 'volunteer' ? 'Volunteer' : (c.pay_cents / 100 | currency) }} ·
+              {{ c.opportunity.kind === 'volunteer' ? 'offered' : 'submitted' }} {{ c.submitted_at | date: 'medium' }}
+              @if (c.status === 'submitted') { · reply due by {{ c.deadline | date: 'medium' }} }
               @if (c.paid_at) { · paid {{ c.paid_at | date }} ({{ c.payment_reference }}) }</div>
             @if (c.reason) { <div class="reason">“{{ c.reason }}”</div> }
           </div>

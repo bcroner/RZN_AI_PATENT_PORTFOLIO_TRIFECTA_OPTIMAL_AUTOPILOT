@@ -13,8 +13,8 @@ from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods
 
-from .models import (CONTRIBUTOR_BILL_OF_RIGHTS, Agreement, Brand, Contribution, Contributor,
-                     OptIn, Opportunity)
+from .models import (CONTRIBUTOR_BILL_OF_RIGHTS, VOLUNTEER_BILL_OF_RIGHTS, Agreement, Brand,
+                     Contribution, Contributor, OptIn, Opportunity)
 
 MAX_REVIEW_DAYS = 30
 
@@ -58,7 +58,8 @@ def active_optin(contributor, agreement):
 
 def agreement_json(a):
     return {"id": a.id, "version": a.version, "brand_terms": a.brand_terms,
-            "review_days": a.review_days, "published": a.published,
+            "review_days": a.review_days, "expenses_policy": a.expenses_policy,
+            "published": a.published,
             "published_at": a.published_at, "content_hash": a.content_hash,
             "intact": a.intact(), "full_text": a.full_text()}
 
@@ -67,7 +68,9 @@ def opportunity_json(o, with_agreement=False):
     a = current_agreement(o.brand)
     out = {"id": o.id, "title": o.title, "description": o.description,
            "acceptance_criteria": o.acceptance_criteria, "pay_cents": o.pay_cents,
-           "is_open": o.is_open, "brand": {"id": o.brand.id, "name": o.brand.name},
+           "kind": o.kind, "requirements": o.requirements, "time_commitment": o.time_commitment,
+           "is_open": o.is_open,
+           "brand": {"id": o.brand.id, "name": o.brand.name, "nonprofit": o.brand.nonprofit},
            "agreement_version": a.version if a else None}
     if with_agreement and a:
         out["agreement"] = agreement_json(a)
@@ -77,7 +80,8 @@ def opportunity_json(o, with_agreement=False):
 def contribution_json(c):
     c.settle()
     return {"id": c.id, "opportunity": {"id": c.opportunity.id, "title": c.opportunity.title,
-                                        "brand": c.opportunity.brand.name},
+                                        "brand": c.opportunity.brand.name,
+                                        "kind": c.opportunity.kind},
             "contributor": {"id": c.contributor.id, "name": c.contributor.name,
                             "contact": c.contributor.contact},
             "work": c.work, "pay_cents": c.pay_cents, "status": c.status, "reason": c.reason,
@@ -97,6 +101,7 @@ def brand_json(b):
     contributions = [c.settle() for c in Contribution.objects.filter(opportunity__brand=b)
                      .select_related("optin__agreement", "opportunity", "contributor")]
     return {"id": b.id, "name": b.name, "description": b.description, "contact": b.contact,
+            "nonprofit": b.nonprofit, "nonprofit_basis": b.nonprofit_basis,
             "agreements": [agreement_json(a) for a in b.agreements.order_by("version")],
             "opportunities": [opportunity_json(o) for o in b.opportunities.order_by("-created_at")],
             "contributions": [contribution_json(c) for c in
@@ -123,7 +128,8 @@ def contributor_json(p):
 @ensure_csrf_cookie
 @require_GET
 def csrf(request):
-    return JsonResponse({"ok": True, "bill_of_rights": CONTRIBUTOR_BILL_OF_RIGHTS})
+    return JsonResponse({"ok": True, "bill_of_rights": CONTRIBUTOR_BILL_OF_RIGHTS,
+                         "volunteer_bill_of_rights": VOLUNTEER_BILL_OF_RIGHTS})
 
 
 @require_GET
@@ -155,9 +161,18 @@ def brands(request):
     days, err = as_int(data.get("review_days", 7), "review_days")
     if err or not 1 <= days <= MAX_REVIEW_DAYS:
         return bad(err or f"The review window must be 1 to {MAX_REVIEW_DAYS} days")
+    nonprofit = data.get("nonprofit", False)
+    if not isinstance(nonprofit, bool):
+        return bad("nonprofit must be true or false")
+    basis = str(data.get("nonprofit_basis", "")).strip()
+    if nonprofit and not basis:
+        return bad("Say what makes this a nonprofit, for example its tax-exempt status or "
+                   "fiscal sponsor. Only nonprofits may ask for volunteers.")
     b = Brand.objects.create(name=data["name"][:200], description=data.get("description", ""),
-                             contact=data["contact"][:200])
-    Agreement.objects.create(brand=b, version=1, brand_terms=data["brand_terms"], review_days=days)
+                             contact=data["contact"][:200], nonprofit=nonprofit,
+                             nonprofit_basis=basis[:300] if nonprofit else "")
+    Agreement.objects.create(brand=b, version=1, brand_terms=data["brand_terms"], review_days=days,
+                             expenses_policy=str(data.get("expenses_policy", "")))
     return JsonResponse(brand_json(b), status=201)
 
 
@@ -177,6 +192,8 @@ def edit_agreement(request, aid):
         return bad("Body must be a JSON object")
     if "brand_terms" in data:
         a.brand_terms = str(data["brand_terms"])
+    if "expenses_policy" in data:
+        a.expenses_policy = str(data["expenses_policy"])
     if "review_days" in data:
         days, err = as_int(data["review_days"], "review_days")
         if err or not 1 <= days <= MAX_REVIEW_DAYS:
@@ -193,6 +210,9 @@ def publish_agreement(request, aid):
         return bad("Already published.", 409)
     if not a.brand_terms.strip():
         return bad("Write the brand terms before publishing.")
+    if a.brand.nonprofit and not a.expenses_policy.strip():
+        return bad("Publish your volunteer expenses policy first: which expenses you reimburse "
+                   "and at what rate, or say plainly that none are reimbursed.")
     a.published_at = timezone.now()
     a.content_hash = a.digest()
     a.save()
@@ -207,7 +227,8 @@ def new_version(request, bid):
         return bad("Finish or publish the current draft first.", 409)
     Agreement.objects.create(brand=b, version=(latest.version + 1) if latest else 1,
                              brand_terms=latest.brand_terms if latest else "",
-                             review_days=latest.review_days if latest else 7)
+                             review_days=latest.review_days if latest else 7,
+                             expenses_policy=latest.expenses_policy if latest else "")
     return JsonResponse(brand_json(b), status=201)
 
 
@@ -219,13 +240,28 @@ def create_opportunity(request, bid):
     data = body(request)
     if data is None:
         return bad("Body must be a JSON object")
-    if err := need(data, "title", "description", "acceptance_criteria", "pay_cents"):
+    kind = data.get("kind", Opportunity.PAID)
+    if kind not in (Opportunity.PAID, Opportunity.VOLUNTEER):
+        return bad("kind must be paid or volunteer")
+    if err := need(data, "title", "description", "acceptance_criteria"):
         return bad(err)
-    pay, err = as_int(data["pay_cents"], "pay_cents")
-    if err or pay <= 0:
-        return bad(err or "Every opportunity must pay something. Unpaid work isn't allowed.")
+    if kind == Opportunity.VOLUNTEER:
+        if not b.nonprofit:
+            return bad("Only nonprofits may ask for volunteers. Unpaid work for a business "
+                       "isn't volunteering, and it isn't allowed.", 409)
+        pay, err = as_int(data.get("pay_cents", 0), "pay_cents")
+        if err or pay != 0:
+            return bad(err or "Volunteer opportunities are unpaid. Post paid work as paid.")
+    else:
+        if err := need(data, "pay_cents"):
+            return bad(err)
+        pay, err = as_int(data["pay_cents"], "pay_cents")
+        if err or pay <= 0:
+            return bad(err or "Every paid opportunity must pay something. Unpaid work isn't allowed.")
     Opportunity.objects.create(brand=b, title=data["title"][:200], description=data["description"],
-                               acceptance_criteria=data["acceptance_criteria"], pay_cents=pay)
+                               acceptance_criteria=data["acceptance_criteria"], pay_cents=pay,
+                               kind=kind, requirements=str(data.get("requirements", "")),
+                               time_commitment=str(data.get("time_commitment", ""))[:100])
     return JsonResponse(brand_json(b), status=201)
 
 
@@ -334,6 +370,8 @@ def decide(request, cid):
 @require_http_methods(["POST"])
 def mark_paid(request, cid):
     c = get_object_or_404(Contribution, pk=cid).settle()
+    if c.volunteer:
+        return bad("Volunteer help isn't paid, so it can't be marked paid.", 409)
     if not c.payable:
         return bad("Only accepted work is payable.", 409)
     if c.paid_at:

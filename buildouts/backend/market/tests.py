@@ -175,3 +175,103 @@ class Buildouts(TestCase):
         self.assertEqual(len(self.c.get("/api/opportunities").json()["opportunities"]), 1)
         Agreement.objects.filter(brand_id=b["id"]).update(brand_terms="tampered")
         self.assertEqual(len(self.c.get("/api/opportunities").json()["opportunities"]), 0)
+
+
+class VolunteerMode(TestCase):
+    """Volunteering is only for nonprofits, and it follows the Volunteer Bill of Rights."""
+
+    def setUp(self):
+        self.c = Client(enforce_csrf_checks=True)
+        self.c.get("/api/csrf")
+        self.token = self.c.cookies["XSRF-TOKEN"].value
+
+    def call(self, method, url, data=None):
+        return getattr(self.c, method)(url, data=json.dumps(data or {}),
+                                       content_type="application/json",
+                                       HTTP_X_XSRF_TOKEN=self.token)
+
+    def brand(self, nonprofit=True, expenses="Mileage reimbursed at 30 cents a mile."):
+        data = {"name": "Sophie's Bakeries", "contact": "hello@sophies.test",
+                "brand_terms": "You may use our name in work made for us.",
+                "nonprofit": nonprofit, "expenses_policy": expenses}
+        if nonprofit:
+            data["nonprofit_basis"] = "Fiscally sponsored by a registered charity"
+        return self.call("post", "/api/brands", data)
+
+    def published(self, **kw):
+        b = self.brand(**kw).json()
+        return self.call("post", f"/api/agreements/{b['agreements'][0]['id']}/publish").json()
+
+    VOL = {"kind": "volunteer", "title": "Greet guests", "description": "Welcome people in",
+           "acceptance_criteria": "Shift completed", "requirements": "30-minute orientation",
+           "time_commitment": "3 hours"}
+
+    def volunteer_opportunity(self, b):
+        return self.call("post", f"/api/brands/{b['id']}/opportunities", self.VOL)
+
+    def offer(self, b):
+        oid = self.volunteer_opportunity(b).json()["opportunities"][0]["id"]
+        pid = self.call("post", "/api/contributors", {"name": "Vi", "contact": "vi@x.test"}).json()["id"]
+        self.call("post", "/api/optins", {"contributor": pid, "agreement": b["agreements"][0]["id"]})
+        self.call("post", "/api/contributions", {"contributor": pid, "opportunity": oid, "work": "Saturday works"})
+        return pid, Contribution.objects.get()
+
+    def test_nonprofit_must_state_its_basis(self):
+        r = self.call("post", "/api/brands", {"name": "X", "contact": "x", "brand_terms": "t",
+                                              "nonprofit": True})
+        self.assertEqual(r.status_code, 400)
+
+    def test_businesses_cannot_ask_for_volunteers(self):
+        b = self.published(nonprofit=False)
+        self.assertEqual(self.volunteer_opportunity(b).status_code, 409)
+
+    def test_volunteer_work_is_unpaid_and_paid_work_is_paid(self):
+        b = self.published()
+        r = self.call("post", f"/api/brands/{b['id']}/opportunities", {**self.VOL, "pay_cents": 500})
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(self.volunteer_opportunity(b).status_code, 201)
+        r = self.call("post", f"/api/brands/{b['id']}/opportunities",
+                      {**self.VOL, "kind": "paid", "pay_cents": 0})
+        self.assertEqual(r.status_code, 400)
+
+    def test_expenses_policy_required_before_publishing(self):
+        b = self.brand(expenses="").json()
+        r = self.call("post", f"/api/agreements/{b['agreements'][0]['id']}/publish")
+        self.assertEqual(r.status_code, 400)
+
+    def test_nonprofit_agreement_carries_both_bills_of_rights(self):
+        text = self.published()["agreements"][0]["full_text"]
+        self.assertIn("CONTRIBUTOR BILL OF RIGHTS", text)
+        self.assertIn("VOLUNTEER BILL OF RIGHTS", text)
+        self.assertIn("Volunteers never replace a paid job", text)
+        self.assertIn("Mileage reimbursed", text)
+
+    def test_business_agreement_text_is_unchanged(self):
+        text = self.published(nonprofit=False)["agreements"][0]["full_text"]
+        self.assertNotIn("VOLUNTEER", text)
+
+    def test_unanswered_volunteer_offer_is_not_auto_accepted(self):
+        b = self.published()
+        pid, c = self.offer(b)
+        Contribution.objects.filter(pk=c.pk).update(submitted_at=timezone.now() - timedelta(days=8))
+        me = self.c.get(f"/api/contributors/{pid}").json()
+        self.assertEqual(me["contributions"][0]["status"], "no_response")
+        self.assertEqual(me["owed_cents"], 0)
+
+    def test_declining_a_volunteer_needs_a_reason(self):
+        b = self.published()
+        pid, c = self.offer(b)
+        r = self.call("post", f"/api/contributions/{c.id}/decide", {"decision": "reject"})
+        self.assertEqual(r.status_code, 400)
+        r = self.call("post", f"/api/contributions/{c.id}/decide",
+                      {"decision": "reject", "reason": "Saturday is full; Sunday is open"})
+        self.assertEqual(r.status_code, 200)
+
+    def test_volunteer_help_cannot_be_marked_paid(self):
+        b = self.published()
+        pid, c = self.offer(b)
+        self.call("post", f"/api/contributions/{c.id}/decide", {"decision": "accept"})
+        r = self.call("post", f"/api/contributions/{c.id}/paid", {"reference": "x"})
+        self.assertEqual(r.status_code, 409)
+        me = self.c.get(f"/api/contributors/{pid}").json()
+        self.assertEqual((me["owed_cents"], me["paid_cents"]), (0, 0))

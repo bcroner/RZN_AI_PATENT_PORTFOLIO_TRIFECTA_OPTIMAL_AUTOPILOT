@@ -22,7 +22,17 @@ import { Api, explain } from './api';
           <textarea [(ngModel)]="b.brand_terms" name="t" rows="4"
             placeholder="e.g. You may use the brand name and logo in work made for this program. On payment, the brand receives the right to publish the accepted work."></textarea></label>
         <label>Review window (days, 1–30) <input type="number" [(ngModel)]="b.review_days" name="r" /></label>
-        <button [disabled]="!b.name || !b.contact || !b.brand_terms">Create brand (draft agreement)</button>
+        <label class="check"><input type="checkbox" [(ngModel)]="b.nonprofit" name="np" />
+          This is a nonprofit, and wants to welcome volunteers</label>
+        @if (b.nonprofit) {
+          <label>What makes it a nonprofit
+            <input [(ngModel)]="b.nonprofit_basis" name="nb" placeholder="e.g. tax-exempt status, or fiscally sponsored by a registered charity" /></label>
+          <label>Volunteer expenses policy: which expenses you reimburse, at what rate, or "none"
+            <textarea [(ngModel)]="b.expenses_policy" name="ep" rows="2"></textarea></label>
+          <p class="muted small">Only nonprofits may ask for volunteers. This can't be changed later, and
+            volunteers are covered by the Volunteer Bill of Rights as well.</p>
+        }
+        <button [disabled]="!b.name || !b.contact || !b.brand_terms || (b.nonprofit && !b.nonprofit_basis)">Create brand (draft agreement)</button>
       </form>
     </section>
 
@@ -39,7 +49,8 @@ export class Brands {
   private router = inject(Router);
   list = signal<{ id: number; name: string }[]>([]);
   error = signal('');
-  b = { name: '', description: '', contact: '', brand_terms: '', review_days: 7 };
+  b = { name: '', description: '', contact: '', brand_terms: '', review_days: 7,
+        nonprofit: false, nonprofit_basis: '', expenses_policy: '' };
   constructor() { this.api.brands().subscribe({ next: r => this.list.set(r.brands), error: e => this.error.set(explain(e)) }); }
   create() {
     this.api.createBrand(this.b).subscribe({
