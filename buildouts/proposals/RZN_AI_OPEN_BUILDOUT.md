@@ -28,15 +28,14 @@ recorded them.
 | Area | What it is | Reference implementation | Status |
 |---|---|---|---|
 | 3SAT solver and integer factorizer | Pending application **19/439,377** | [getfactors](https://github.com/bcroner/getfactors) | **Open to buildout** |
-| AGI model | Pending application **19/441,700** | [RZNAI_AGI](https://github.com/bcroner/RZNAI_AGI) | **Open to buildout** |
+| AGI model | Pending application **19/441,700**, which claims priority to provisional **63/952,681** | [RZNAI_AGI](https://github.com/bcroner/RZNAI_AGI) | **Open to buildout** |
 | Robot stereo vision | Works with the AGI model | [Robot-Stereo-Vision](https://github.com/bcroner/Robot-Stereo-Vision) | **Open to buildout** |
 | Everything Equation App | Physics and chemistry | [EverythingEquationApp](https://github.com/bcroner/EverythingEquationApp) | **Open to buildout** |
-| Portfolio listing | Pending application **63/952,681** | — | [Confirm which work this covers] |
 | Carbon Scholar (carbon capture) | Upcoming | — | Case by case |
 | Syntho Bio (biotech) | Upcoming | — | **Not open**; see §7 |
 | State Hunter (defense) | Upcoming | — | **Not open**; see §7 |
 
-[FILL: confirm the four parts of the portfolio and their application numbers.]
+[FILL: RZN AI describes a four-part portfolio. Two parts are recorded above; add the other two and their application numbers.]
 
 ---
 
